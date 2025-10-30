@@ -236,9 +236,6 @@ class Api():
         """
         valid_filters = ['completed', 'successful', 'failed']
 
-        if status_filter not in valid_filters:
-            raise InvalidFilterError(status_filter, 'artifacts')
-
         # passing None makes the API 404
         if branch:
             endpoint = 'project/{0}/{1}/{2}/latest/artifacts?branch={3}&filter={4}'.format(
