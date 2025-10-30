@@ -495,7 +495,6 @@ class Api():
         Endpoint:
             POST: /project/:vcs-type/:username/:project/checkout-key
         """
-        valid_types = ['deploy-key', 'github-user-key']
 
         if key_type not in valid_types:
             raise BadKeyError(key_type)
@@ -503,12 +502,6 @@ class Api():
         params = {
             "type": key_type
         }
-
-        endpoint = 'project/{0}/{1}/{2}/checkout-key'.format(
-            vcs_type,
-            username,
-            project
-        )
 
         resp = self._request('POST', endpoint, data=params)
         return resp
