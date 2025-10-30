@@ -13,9 +13,8 @@ class CircleCIException(Exception):
         message: explanation message.
     """
     def __init__(self, argument):
-        super().__init__()
-        self.argument = argument
-        self.message = None
+        """TODO: Implement this function"""
+        pass
 
     def __str__(self):
         return '{0} is invalid. {1}'.format(self.argument, self.message)
