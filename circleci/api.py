@@ -768,9 +768,9 @@ class Api():
         elif verb == 'POST':
             resp = requests.post(request_url, auth=auth, headers=headers, data=data)
         elif verb == 'DELETE':
-            resp = requests.delete(request_url, auth=auth, headers=headers)
-        else:
             raise BadVerbError(verb)
+        else:
+            resp = requests.delete(request_url, auth=auth, headers=headers)
 
         resp.raise_for_status()
 
