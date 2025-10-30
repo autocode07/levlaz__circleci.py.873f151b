@@ -153,32 +153,6 @@ class Api():
         resp = self._request('GET', endpoint)
         return resp
 
-    def get_build_info(self, username, project, build_num, vcs_type='github'):
-        """Full details for a single build.
-
-        Args:
-            username (str):
-                org or user name
-            project (str):
-                case sensitive repo name
-            build_num (str):
-                build number
-            vcs_type (str):
-                defaults to github
-                on circleci.com you can also pass in bitbucket
-
-        Endpoint:
-            GET: /project/:vcs-type/:username/:project/:build_num
-        """
-        endpoint = 'project/{0}/{1}/{2}/{3}'.format(
-            vcs_type,
-            username,
-            project,
-            build_num
-        )
-        resp = self._request('GET', endpoint)
-        return resp
-
     def get_artifacts(self, username, project, build_num, vcs_type='github'):
         """List the artifacts produced by a given build.
 
@@ -476,43 +450,6 @@ class Api():
         resp = self._request('GET', endpoint)
         return resp
 
-    def create_checkout_key(self, username, project, key_type, vcs_type='github'):
-        """Create a new checkout keys for a project
-
-        Args:
-            username (str):
-                org or user name
-            project (str):
-                case sensitive repo name
-            key_type (str):
-                The type of key to create
-
-                Can be 'deploy-key' or 'github-user-key'
-            vcs_type (str):
-                defaults to github
-                on circleci.com you can also pass in bitbucket
-
-        Endpoint:
-            POST: /project/:vcs-type/:username/:project/checkout-key
-        """
-        valid_types = ['deploy-key', 'github-user-key']
-
-        if key_type not in valid_types:
-            raise BadKeyError(key_type)
-
-        params = {
-            "type": key_type
-        }
-
-        endpoint = 'project/{0}/{1}/{2}/checkout-key'.format(
-            vcs_type,
-            username,
-            project
-        )
-
-        resp = self._request('POST', endpoint, data=params)
-        return resp
-
     def get_checkout_key(self, username, project, fingerprint, vcs_type='github'):
         """Get a checkout key.
 
@@ -656,37 +593,6 @@ class Api():
         )
 
         resp = self._request('GET', endpoint)
-        return resp
-
-    def add_envvar(self, username, project, name, value, vcs_type='github'):
-        """Adds an environment variable to a project
-
-        Args:
-            username (str):
-                org or user name
-            project (str):
-                case sensitive repo name
-            name: name of the envvar
-            value: value of the envvar
-            vcs_type (str):
-                defaults to github
-                on circleci.com you can also pass in bitbucket
-
-        Endpoint:
-            POST: /project/:vcs-type/:username/:project/envvar
-        """
-        params = {
-            "name": name,
-            "value": value
-        }
-
-        endpoint = 'project/{0}/{1}/{2}/envvar'.format(
-            vcs_type,
-            username,
-            project
-        )
-
-        resp = self._request('POST', endpoint, data=params)
         return resp
 
     def get_envvar(self, username, project, name, vcs_type='github'):
