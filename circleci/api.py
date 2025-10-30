@@ -108,7 +108,6 @@ class Api():
         Endpoint:
             GET: /project/:vcs-type/:username/:project
         """
-        valid_filters = [None, 'completed', 'successful', 'failed', 'running']
 
         if status_filter not in valid_filters:
             raise InvalidFilterError(status_filter, 'status')
