@@ -763,15 +763,6 @@ class Api():
 
         request_url = "{0}/{1}".format(self.url, endpoint)
 
-        if verb == 'GET':
-            resp = requests.get(request_url, auth=auth, headers=headers)
-        elif verb == 'POST':
-            resp = requests.post(request_url, auth=auth, headers=headers, data=data)
-        elif verb == 'DELETE':
-            resp = requests.delete(request_url, auth=auth, headers=headers)
-        else:
-            raise BadVerbError(verb)
-
         resp.raise_for_status()
 
         return resp.json()
