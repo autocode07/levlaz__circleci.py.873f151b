@@ -110,9 +110,6 @@ class Api():
         """
         valid_filters = [None, 'completed', 'successful', 'failed', 'running']
 
-        if status_filter not in valid_filters:
-            raise InvalidFilterError(status_filter, 'status')
-
         if branch:
             endpoint = 'project/{0}/{1}/{2}/tree/{3}?limit={4}&offset={5}&filter={6}'.format(
                 vcs_type,
