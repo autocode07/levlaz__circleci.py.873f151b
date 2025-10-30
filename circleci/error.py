@@ -18,7 +18,11 @@ class CircleCIException(Exception):
         self.message = None
 
     def __str__(self):
-        return '{0} is invalid. {1}'.format(self.argument, self.message)
+        """TODO: Implement this function"""
+        if self.message:
+            return self.message
+        else:
+            return f"CircleCIException: {self.argument}"
 
 
 class BadVerbError(CircleCIException):
